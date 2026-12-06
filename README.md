@@ -13,7 +13,7 @@ Abrí la URL que imprime Vite (típicamente `http://localhost:5173`).
 
 ## Contenido pendiente de completar
 
-- **Hosts** (`src/components/About.jsx`): nombres, roles y bios son placeholder — reemplazar con los datos reales.
+- **Foto del host** (`src/components/About.jsx`): Daniel Rengel ya tiene nombre y bio reales; falta una foto para reemplazar el avatar con su inicial.
 - **Email de contacto** (`src/components/Contact.jsx`): usa `hola@futbolclubpodcast.com` como placeholder — cambiar por el email real.
 - **Plataformas de audio** (`src/components/Socials.jsx`): todavía no hay links a Spotify/YouTube/Apple Podcasts porque el show no está publicado en ninguna. Agregarlos ahí apenas estén disponibles.
 - Los links a redes sociales (Instagram, X, Facebook, YouTube) ya apuntan a los handles reales del logo.
