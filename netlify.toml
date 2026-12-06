@@ -20,4 +20,8 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), camera=(), microphone=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.api-sports.io; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    # Los hashes sha256 habilitan el badge "Powered by Netlify" que Netlify
+    # inyecta en sitios del plan free (estilo + script inline puntuales). Si
+    # Netlify cambia ese snippet, la consola del navegador va a mostrar el
+    # hash nuevo que haga falta agregar aca.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' https://fonts.googleapis.com 'sha256-oslAVchgy4bZhPM0Zm4JWgKG3+HERqvUDd53FPRQao8='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.api-sports.io; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
