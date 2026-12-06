@@ -9,7 +9,15 @@
 // por eso esta funcion solo trae datos de UNA liga por llamada (la que el
 // usuario eligio en el selector de la seccion "Partidos"), nunca de todas
 // las ligas seguidas a la vez.
+//
+// "league" se valida contra el allowlist de ligas del sitio: no se reenvia
+// como texto libre a la API externa, para que no se pueda usar esta
+// funcion como proxy abierto hacia cualquier endpoint de API-Football con
+// nuestra key.
 
+import { leagues } from '../../src/data/leagues.js'
+
+const ALLOWED_LEAGUE_IDS = new Set(leagues.map((l) => l.id))
 const API_BASE = 'https://v3.football.api-sports.io'
 const CURRENT_SEASON = new Date().getMonth() >= 6 ? new Date().getFullYear() : new Date().getFullYear() - 1
 
@@ -33,16 +41,21 @@ export default async (request) => {
   }
 
   const url = new URL(request.url)
-  const leagueId = url.searchParams.get('league')
-  if (!leagueId) {
-    return Response.json({ error: 'missing_league', message: 'Falta el parametro ?league=' }, { status: 400 })
+  const rawLeagueId = url.searchParams.get('league')
+  const leagueId = Number(rawLeagueId)
+  if (!rawLeagueId || !ALLOWED_LEAGUE_IDS.has(leagueId)) {
+    return Response.json(
+      { error: 'invalid_league', message: 'Liga no soportada. Usa uno de los IDs de src/data/leagues.js.' },
+      { status: 400 },
+    )
   }
 
   try {
+    const query = new URLSearchParams({ league: String(leagueId), season: String(CURRENT_SEASON) })
     const [recent, upcoming, standings] = await Promise.all([
-      apiFootballFetch(`/fixtures?league=${leagueId}&season=${CURRENT_SEASON}&last=5`, apiKey),
-      apiFootballFetch(`/fixtures?league=${leagueId}&season=${CURRENT_SEASON}&next=5`, apiKey),
-      apiFootballFetch(`/standings?league=${leagueId}&season=${CURRENT_SEASON}`, apiKey),
+      apiFootballFetch(`/fixtures?${query}&last=5`, apiKey),
+      apiFootballFetch(`/fixtures?${query}&next=5`, apiKey),
+      apiFootballFetch(`/standings?${query}`, apiKey),
     ])
 
     return Response.json(
