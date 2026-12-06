@@ -18,8 +18,8 @@ export default function Hero() {
           PODCAST
         </h1>
         <p className="max-w-xl text-lg font-medium text-ink/80 sm:text-xl">
-          Charlas de futbol sin vueltas: partidazos, polemicas arbitrales y
-          el mercado de pases, episodio a episodio.
+          Charlas de futbol sin vueltas: partidazos, polemicas y el mercado
+          de pases, diario.
         </p>
       </div>
     </section>
