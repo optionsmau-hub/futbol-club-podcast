@@ -21,12 +21,6 @@ export default function Hero() {
           Charlas de futbol sin vueltas: partidazos, polemicas arbitrales y
           el mercado de pases, episodio a episodio.
         </p>
-        <a
-          href="#redes"
-          className="rounded-full border-4 border-ink bg-rust px-8 py-3 font-display text-sm text-cream shadow-[4px_4px_0_0_rgba(31,36,34,1)] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:text-base"
-        >
-          ESCUCHANOS
-        </a>
       </div>
     </section>
   )
