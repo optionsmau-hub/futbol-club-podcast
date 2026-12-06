@@ -1,4 +1,5 @@
 import logo from '../assets/logo.webp'
+import HeroBackground from './HeroBackground'
 
 export default function Hero() {
   return (
@@ -6,7 +7,8 @@ export default function Hero() {
       id="top"
       className="relative overflow-hidden bg-gradient-to-b from-teal via-mustard/80 to-cream px-6 pb-20 pt-16 text-center"
     >
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-6">
+      <HeroBackground />
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-6">
         <img
           src={logo}
           alt="Logo de Futbol Club Podcast: un balon con auriculares sobre un fondo de franjas retro"
