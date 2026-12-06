@@ -27,6 +27,14 @@ const XIcon = (props) => (
   </svg>
 )
 
+const TwitchIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M4 2 2 6.5v13h5V22l3.5-2.5H14L21 13V2H4zm15 10-3.5 3.5h-3.5L9 18.5V15.5H5.5V3.5h13.5V12z" />
+    <rect x="13" y="6.5" width="2" height="5" />
+    <rect x="8.5" y="6.5" width="2" height="5" />
+  </svg>
+)
+
 export const socials = [
   {
     name: 'Instagram',
@@ -36,8 +44,8 @@ export const socials = [
   },
   {
     name: 'X',
-    handle: '@FCPodcast',
-    url: 'https://x.com/FCPodcast',
+    handle: '@FCPodcast_',
+    url: 'https://x.com/FCPodcast_',
     Icon: XIcon,
   },
   {
@@ -51,5 +59,11 @@ export const socials = [
     handle: 'FCPodcast',
     url: 'https://youtube.com/@FCPodcast',
     Icon: YoutubeIcon,
+  },
+  {
+    name: 'Twitch',
+    handle: 'danieldanolo',
+    url: 'https://twitch.tv/danieldanolo',
+    Icon: TwitchIcon,
   },
 ]

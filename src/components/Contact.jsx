@@ -1,7 +1,6 @@
 import { Mail } from 'lucide-react'
 
-// Placeholder: reemplazar por el email real del podcast.
-const CONTACT_EMAIL = 'hola@futbolclubpodcast.com'
+const CONTACT_EMAIL = 'futclubpodcast@gmail.com'
 
 export default function Contact() {
   return (

@@ -13,7 +13,7 @@ export default function Socials() {
           Podcasts, los links van a aparecer aca.
         </p>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {socials.map(({ name, handle, url, Icon }) => (
             <a
               key={name}

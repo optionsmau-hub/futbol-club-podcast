@@ -4,6 +4,7 @@ const links = [
   { label: 'Partidos', href: '#partidos' },
   { label: 'Noticias', href: '#noticias' },
   { label: 'Sobre el show', href: '#sobre' },
+  { label: 'Twitch', href: '#twitch' },
   { label: 'Redes', href: '#redes' },
   { label: 'Contacto', href: '#contacto' },
 ]

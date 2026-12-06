@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import Matches from './components/Matches'
 import News from './components/News'
 import About from './components/About'
+import TwitchPromo from './components/TwitchPromo'
 import Socials from './components/Socials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -17,6 +18,7 @@ function App() {
         <Matches />
         <News />
         <About />
+        <TwitchPromo />
         <Socials />
         <Contact />
       </main>
