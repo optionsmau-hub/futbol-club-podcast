@@ -1,6 +1,8 @@
 import logo from '../assets/logo.webp'
 
 const links = [
+  { label: 'Partidos', href: '#partidos' },
+  { label: 'Noticias', href: '#noticias' },
   { label: 'Sobre el show', href: '#sobre' },
   { label: 'Redes', href: '#redes' },
   { label: 'Contacto', href: '#contacto' },
