@@ -6,6 +6,7 @@ import About from './components/About'
 import Socials from './components/Socials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import CookieBanner from './components/CookieBanner'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <CookieBanner />
     </>
   )
 }
