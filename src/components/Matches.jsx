@@ -70,8 +70,9 @@ export default function Matches() {
           PARTIDOS Y RESULTADOS
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-ink/80">
-          Resultados recientes, proximos partidos y tabla de posiciones de las
-          ligas que seguimos, en vivo.
+          Resultados y tabla de posiciones de las ligas que seguimos, vía
+          API-Football. En el plan gratuito de la API los datos son de la
+          última temporada completa disponible, no en vivo.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-2">
