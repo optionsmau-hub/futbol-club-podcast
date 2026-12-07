@@ -1,19 +1,10 @@
 // Proxy a API-Football (api-sports.io) para resultados recientes y la
 // tabla de posiciones de una liga. Requiere la variable de entorno
 // API_FOOTBALL_KEY configurada en Netlify (Site configuration >
-// Environment variables), con una API key gratuita de https://www.api-football.com/.
-//
-// El plan Free tampoco da acceso al parametro "next" (proximos partidos),
-// asi que esta funcion no lo pide — tiene sentido ademas porque, al estar
-// la temporada fija en una ya terminada (ver SEASON abajo), no hay
-// "proximos partidos" reales que mostrar.
+// Environment variables), con una API key del plan Pro de
+// https://www.api-football.com/.
 //
 // Uso: /.netlify/functions/fixtures?league=39
-//
-// El plan gratuito de API-Football tiene un limite de 100 requests/dia:
-// por eso esta funcion solo trae datos de UNA liga por llamada (la que el
-// usuario eligio en el selector de la seccion "Partidos"), nunca de todas
-// las ligas seguidas a la vez.
 //
 // "league" se valida contra el allowlist de ligas del sitio: no se reenvia
 // como texto libre a la API externa, para que no se pueda usar esta
@@ -24,13 +15,6 @@ import { leagues } from '../../src/data/leagues.js'
 
 const ALLOWED_LEAGUE_IDS = new Set(leagues.map((l) => l.id))
 const API_BASE = 'https://v3.football.api-sports.io'
-
-// El plan Free de API-Football NO da acceso a la temporada en curso, solo
-// a un rango fijo de temporadas pasadas (2022-2024 al momento de escribir
-// esto). Por eso la temporada queda fija en la mas reciente permitida en
-// vez de calcularse dinamicamente — si en algun momento pasan a un plan
-// pago, cambiar esto por la temporada actual real.
-const SEASON = 2024
 
 async function apiFootballFetch(path, apiKey) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -45,6 +29,20 @@ async function apiFootballFetch(path, apiKey) {
     throw new Error(upstreamErrors.join(' / '))
   }
   return body
+}
+
+// La temporada "actual" no es siempre el mismo calculo: las ligas europeas
+// cruzan dos anios calendario, mientras que Brasileirao y Libertadores van
+// por anio calendario. En vez de adivinar con una formula, le preguntamos a
+// la propia API cual temporada tiene marcada como "current" para esa liga.
+async function getCurrentSeason(leagueId, apiKey) {
+  const body = await apiFootballFetch(`/leagues?id=${leagueId}`, apiKey)
+  const seasons = body.response?.[0]?.seasons ?? []
+  const current = seasons.find((s) => s.current)
+  if (!current) {
+    throw new Error('No se encontro una temporada actual para esta liga.')
+  }
+  return current.year
 }
 
 export default async (request) => {
@@ -67,22 +65,17 @@ export default async (request) => {
   }
 
   try {
-    const query = new URLSearchParams({ league: String(leagueId), season: String(SEASON) })
-    // El plan Free tampoco acepta los atajos "last"/"next": hay que pedir
-    // la temporada completa y filtrar los partidos jugados nosotros mismos.
-    const [allFixtures, standings] = await Promise.all([
-      apiFootballFetch(`/fixtures?${query}`, apiKey),
+    const season = await getCurrentSeason(leagueId, apiKey)
+    const query = new URLSearchParams({ league: String(leagueId), season: String(season) })
+
+    const [recentFixtures, standings] = await Promise.all([
+      apiFootballFetch(`/fixtures?${query}&last=5`, apiKey),
       apiFootballFetch(`/standings?${query}`, apiKey),
     ])
 
-    const recent = (allFixtures.response ?? [])
-      .filter((f) => f.fixture?.status?.short === 'FT')
-      .sort((a, b) => new Date(b.fixture.date) - new Date(a.fixture.date))
-      .slice(0, 5)
-
     return Response.json(
       {
-        recent,
+        recent: recentFixtures.response ?? [],
         standings: standings.response?.[0]?.league?.standings?.[0] ?? [],
       },
       { headers: { 'Cache-Control': 'public, max-age=600, stale-while-revalidate=1800' } },
