@@ -56,8 +56,8 @@ export const socials = [
   },
   {
     name: 'YouTube',
-    handle: 'FCPodcast',
-    url: 'https://youtube.com/@FCPodcast',
+    handle: 'FCPodcast_1',
+    url: 'https://youtube.com/@FCPodcast_1',
     Icon: YoutubeIcon,
   },
   {
