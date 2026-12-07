@@ -1,8 +1,8 @@
-// Agrega titulares de futbol desde RSS publicos (BBC Sport, ESPN, Marca)
-// y los clasifica en "fichajes" o "general" por palabras clave en el
-// titulo. Devuelve solo titulo + link + fuente + fecha: nunca el cuerpo de
-// la nota, para no reproducir contenido de terceros, al estilo de
-// cualquier agregador de RSS.
+// Agrega titulares de futbol desde RSS publicos en espanol (Marca, Mundo
+// Deportivo) y los clasifica en "fichajes" o "general" por palabras clave
+// en el titulo. Devuelve solo titulo + link + fuente + fecha: nunca el
+// cuerpo de la nota, para no reproducir contenido de terceros, al estilo
+// de cualquier agregador de RSS.
 //
 // No requiere API key. Si una fuente falla (feed caido, timeout), se
 // omite y se sigue con las demas.
@@ -10,14 +10,13 @@
 import { XMLParser } from 'fast-xml-parser'
 
 const FEEDS = [
-  { source: 'BBC Sport', url: 'http://feeds.bbci.co.uk/sport/football/rss.xml' },
-  { source: 'ESPN', url: 'https://www.espn.com/espn/rss/soccer/news' },
-  { source: 'Marca', url: 'https://e00-marca.uecdn.es/rss/futbol/portada.xml' },
+  { source: 'Marca', url: 'https://www.marca.com/rss/futbol.xml' },
+  { source: 'Mundo Deportivo', url: 'https://www.mundodeportivo.com/rss/futbol' },
 ]
 
 const TRANSFER_KEYWORDS = [
-  'transfer', 'signs', 'signing', 'sign for', 'loan', 'move to', 'deal',
-  'fichaje', 'traspaso', 'cede', 'firma', 'ficha',
+  'fichaje', 'traspaso', 'cede', 'cesion', 'firma', 'ficha', 'renueva',
+  'renovacion',
 ]
 
 function categorize(title) {
