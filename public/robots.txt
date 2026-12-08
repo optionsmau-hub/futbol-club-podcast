@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /.netlify/functions/
 Allow: /
+
+Sitemap: https://fcpodcast.online/sitemap.xml
