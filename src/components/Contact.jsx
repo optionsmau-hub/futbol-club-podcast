@@ -8,8 +8,8 @@ export default function Contact() {
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="font-display text-3xl sm:text-4xl">CONTACTO</h2>
         <p className="mx-auto mt-4 max-w-md text-cream/80">
-          Para auspicios, colaboraciones o para mandarnos tu pronostico de la
-          fecha, escribinos.
+          Para auspicios, colaboraciones o para mandar tu pronostico de la
+          fecha, escríbenos a este correo:
         </p>
         <a
           href={`mailto:${CONTACT_EMAIL}`}

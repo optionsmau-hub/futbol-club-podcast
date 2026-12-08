@@ -15,7 +15,7 @@ export default function TwitchPromo() {
         </span>
         <h2 className="font-display text-3xl sm:text-4xl">EN VIVO EN TWITCH</h2>
         <p className="max-w-xl text-cream/80">
-          Sumate al canal de Twitch de Daniel para ver las grabaciones de
+          Únete al canal de Twitch de Daniel para ver las grabaciones de
           nuestras partidas de <span className="font-semibold text-cream">FIFA</span> y{' '}
           <span className="font-semibold text-cream">GTA VI</span> — futbol
           dentro y fuera de la cancha.

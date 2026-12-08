@@ -8,7 +8,7 @@ export default function Socials() {
           ACTIVO EN ESTAS PLATAFORMAS Y REDES!
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-ink/80">
-          Todavia no estamos en plataformas de podcast, pero nos encontras en
+          Todavia no estamos en plataformas de podcast, pero nos encuentran en
           todas las redes. Apenas publiquemos en Spotify, YouTube o Apple
           Podcasts, los links van a aparecer aca.
         </p>
