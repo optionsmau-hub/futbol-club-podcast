@@ -1,3 +1,5 @@
+import hostPhoto from '../assets/daniel-rengel.webp'
+
 const host = {
   name: 'Daniel Rengel',
   role: 'Conductor',
@@ -19,9 +21,11 @@ export default function About() {
         </p>
 
         <div className="mx-auto mt-12 max-w-md rounded-2xl border-4 border-ink bg-cream p-8 shadow-[4px_4px_0_0_rgba(31,36,34,1)]">
-          <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full border-4 border-ink bg-mustard font-display text-3xl text-ink">
-            {host.name.charAt(0)}
-          </div>
+          <img
+            src={hostPhoto}
+            alt={host.name}
+            className="mx-auto mb-4 h-24 w-24 rounded-full border-4 border-ink object-cover"
+          />
           <h3 className="font-display text-xl text-maroon">{host.name}</h3>
           <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-rust">
             {host.role}

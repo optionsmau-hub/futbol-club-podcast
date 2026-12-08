@@ -5,7 +5,7 @@ export default function Socials() {
     <section id="redes" className="px-6 py-20">
       <div className="mx-auto max-w-4xl text-center">
         <h2 className="font-display text-3xl text-maroon sm:text-4xl">
-          SEGUINOS Y ESCUCHANOS
+          ACTIVO EN ESTAS PLATAFORMAS Y REDES!
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-ink/80">
           Todavia no estamos en plataformas de podcast, pero nos encontras en
